@@ -11,7 +11,7 @@
 
 Focused suites: sources 2 passed; cache 1 passed; orchestration 5 passed; transport 3 passed. `checks/readiness.py` passed and confirmed the sample manifest has two exact dependencies.
 
-Setup: `uv sync --locked --extra dev` succeeded in a temporary Python 3.12 environment because the existing `.venv\Scripts` directory returned Access denied during replacement. Versions: Python 3.12.16, uv 0.13.12, Aider 0.86.2.
+Setup: `uv sync --locked --extra dev` succeeded in a temporary Python 3.12 environment because the existing `.venv\Scripts` directory returned Access denied during replacement. Versions: Python 3.12.16, uv 0.13.12, Aider 0.86.2. Aider's `.aider.chat.history.md` contains the sync and check outputs; the model endpoint returned repeated connection errors during the documentation review request.
 
 ## Concurrency evidence
 
@@ -53,15 +53,15 @@ Boundary being enforced: The workspace path resolver rejects parent components b
 
 | Acceptance criterion | Implementing commit(s) | Test or runtime evidence |
 | --- | --- | --- |
-| AC-01 | Initial implementation snapshot (`201f4b2`) | Contract suite passed (15 total) |
-| AC-02 | Initial implementation snapshot (`201f4b2`) | Source adapter contract tests passed (2) |
-| AC-03 | Initial implementation snapshot (`201f4b2`) | Source start-gate test passed; deterministic timing evidence above |
-| AC-04 | Initial implementation snapshot (`201f4b2`) | Package limit/order contract test passed; timing evidence above |
-| AC-05 | Initial implementation snapshot (`201f4b2`), hardening (`b7c815b`) | Cache/coalescing tests passed; API cache counters above |
-| AC-06 | Initial implementation snapshot (`201f4b2`) | Partial failure contract test passed; API evidence above |
-| AC-07 | Initial implementation snapshot (`201f4b2`) | Complete failure API contract test passed |
-| AC-08 | Supplied API and tool implementation | No dedicated runtime deadline check collected |
-| AC-09 | Supplied manifest/tool implementation | Contract path-rejection test passed; tool evidence above |
+| AC-01 | Initial implementation snapshot (`ba5972a`) | Contract suite passed (15 total) |
+| AC-02 | Initial implementation snapshot (`ba5972a`) | Source adapter contract tests passed (2) |
+| AC-03 | Initial implementation snapshot (`ba5972a`) | Source start-gate test passed; deterministic timing evidence above |
+| AC-04 | Initial implementation snapshot (`ba5972a`) | Package limit/order contract test passed; timing evidence above |
+| AC-05 | Initial implementation snapshot (`ba5972a`), hardening (`b6e414e`) | Cache/coalescing tests passed; API cache counters above |
+| AC-06 | Initial implementation snapshot (`ba5972a`) | Partial failure contract test passed; API evidence above |
+| AC-07 | Initial implementation snapshot (`ba5972a`) | Complete failure API contract test passed |
+| AC-08 | Initial implementation snapshot (`ba5972a`) | No dedicated runtime deadline check collected |
+| AC-09 | Initial implementation snapshot (`ba5972a`) | Contract path-rejection test passed; tool evidence above |
 | AC-10 | — | Ruff lint/format, strict mypy, and all 15 tests passed |
 
 ## Human acceptance decision

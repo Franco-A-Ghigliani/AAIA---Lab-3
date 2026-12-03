@@ -23,9 +23,9 @@ verification. “The AI suggested it” is not a rationale.
 
 ## Decision 3
 
-- Context: The required Aider harness, `uv`, and the interpreter referenced by the existing virtual environment are unavailable in this workspace session.
-- Options considered: Install or switch harnesses, or record the setup failure and continue the source changes without claiming harness verification.
-- Decision: Do not install or switch harnesses. Continue implementation in this session and mark all checks requiring Python as unverified.
-- Consequences and risk: The required Aider workflow and executable test/evidence gates remain incomplete until the lab environment is repaired.
+- Context: Aider and `uv` are unavailable; the original virtual-environment interpreter target was initially missing.
+- Options considered: Install or switch harnesses, or record the setup failure and use the repaired environment for direct checks without claiming Aider/uv compliance.
+- Decision: Do not install or switch harnesses. After Python 3.15.2 became available, install the declared project/dev dependencies into `.venv` with pip and run the checks directly.
+- Consequences and risk: Aider workflow, locked `uv sync`, Python 3.12 verification, and mypy remain incomplete; Windows Application Control blocks the mypy native component.
 - Specification or acceptance criteria affected: HANDOUT setup and AC-10 verification.
-- Evidence that will verify it: `aider --version`, `uv run ...`, and `.venv\Scripts\python.exe -m pytest` all failed to launch in this environment.
+- Evidence that will verify it: Aider and `uv` are still not found on PATH; readiness and pytest pass under Python 3.15.2; mypy is blocked by Application Control.

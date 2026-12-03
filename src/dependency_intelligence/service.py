@@ -73,10 +73,13 @@ class DependencyScanner:
             coordinate,
             result.assessment,
             result.failures,
-            CacheStatus.COALESCED if shared else CacheStatus.MISS,
+            CacheStatus.COALESCED if shared else result.cache_status,
         )
 
     async def _load_assessment(self, coordinate: DependencyCoordinate) -> DependencyScanResult:
+        cached = await self._cache.get(coordinate.cache_key)
+        if cached is not None and cached.complete:
+            return DependencyScanResult(coordinate, cached, (), CacheStatus.HIT)
         outcomes = await asyncio.gather(
             self._source_result(
                 ServiceName.PYPI,

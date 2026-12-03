@@ -35,6 +35,8 @@ class DepsDevClient:
             raise self._invalid("deps.dev version response must be an object")
         if not isinstance(graph, dict):
             raise self._invalid("deps.dev graph response must be an object")
+        if not self._valid_version_key(metadata.get("versionKey")):
+            raise self._invalid("deps.dev version response is missing its version key")
         if metadata.get("errors") or graph.get("errors"):
             raise self._invalid("deps.dev reported an error")
         licenses: Any = metadata.get("licenses", [])
@@ -58,13 +60,20 @@ class DepsDevClient:
                 raise self._invalid("deps.dev graph node is missing its relation")
             if relation == "SELF":
                 self_count += 1
-                if not isinstance(node.get("versionKey"), dict):
+                if not self._valid_version_key(node.get("versionKey")):
                     raise self._invalid("deps.dev SELF node is missing its version key")
             elif relation == "DIRECT":
                 direct_count += 1
         if self_count != 1:
             raise self._invalid("deps.dev graph must contain exactly one SELF root")
         return SupplyChainInformation(tuple(licenses), direct_count, published)
+
+    @staticmethod
+    def _valid_version_key(value: Any) -> bool:
+        return isinstance(value, dict) and all(
+            isinstance(value.get(field), str) and value[field]
+            for field in ("system", "name", "version")
+        )
 
     @staticmethod
     def _invalid(detail: str) -> SourceRequestError:

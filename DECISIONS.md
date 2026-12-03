@@ -1,8 +1,5 @@
 # Engineering decisions
 
-Record only decisions that affect behavior, interfaces, failure semantics, or
-verification. “The AI suggested it” is not a rationale.
-
 ## Decision 1
 
 - Context: A source adapter can raise an unexpected exception outside the supplied HTTP error path.
@@ -23,9 +20,9 @@ verification. “The AI suggested it” is not a rationale.
 
 ## Decision 3
 
-- Context: Aider and `uv` are unavailable; the original virtual-environment interpreter target was initially missing, and Windows Smart App Control blocked mypy binaries.
-- Options considered: Install or switch harnesses, leave mypy unverified, or use the repaired Python environment and run checks directly after the owner disabled Smart App Control.
-- Decision: Do not install or switch harnesses. Use Python 3.15.2 (accepted by the owner), install the declared project/dev dependencies into `.venv` with pip, and run checks directly.
-- Consequences and risk: Aider workflow and locked `uv sync` remain unverified; the owner disabled Smart App Control system-wide to run mypy.
+- Context: The existing `.venv\Scripts` directory could not be replaced because Windows returned Access denied during locked dependency sync.
+- Options considered: Replace the existing environment in place, or create a separate environment using the locked dependencies.
+- Decision: Set `UV_PROJECT_ENVIRONMENT` to a temporary directory and run `uv sync --locked --extra dev` there.
+- Consequences and risk: The locked checks run in the temporary environment; the original `.venv` remains untouched.
 - Specification or acceptance criteria affected: HANDOUT setup and AC-10 verification.
-- Evidence that will verify it: Aider and `uv` are still not found on PATH; readiness, Ruff, mypy, and pytest pass under Python 3.15.2.
+- Evidence that will verify it: `uv sync --locked --extra dev`, readiness, Ruff, mypy, and pytest passed with Python 3.12.16; Aider reports version 0.86.2.

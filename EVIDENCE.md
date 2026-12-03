@@ -4,20 +4,20 @@
 
 | Command | Exit | Concise result |
 | --- | ---: | --- |
-| `.venv\Scripts\ruff.exe check .` | 0 | All checks passed |
-| `.venv\Scripts\ruff.exe format --check .` | 0 | 33 files already formatted |
-| `.venv\Scripts\python.exe -m mypy src tests checks` | 0 | Success: no issues found in 26 source files |
-| `.venv\Scripts\python.exe -m pytest` | 0 | 15 passed |
+| `uv run ruff check .` | 0 | All checks passed |
+| `uv run ruff format --check .` | 0 | 33 files already formatted |
+| `uv run mypy src tests checks` | 0 | Success: no issues found in 26 source files |
+| `uv run pytest` | 0 | 15 passed |
 
 Focused suites: sources 2 passed; cache 1 passed; orchestration 5 passed; transport 3 passed. `checks/readiness.py` passed and confirmed the sample manifest has two exact dependencies.
 
-Setup note: Aider and `uv` are not installed on PATH, so the declared project and dev dependencies were installed into `.venv` with pip and checks were run directly. Python 3.15.2 was accepted by the user. Windows Smart App Control was turned off to allow mypy's launcher and native extension to run.
+Setup: `uv sync --locked --extra dev` succeeded in a temporary Python 3.12 environment because the existing `.venv\Scripts` directory returned Access denied during replacement. Versions: Python 3.12.16, uv 0.13.12, Aider 0.86.2.
 
 ## Concurrency evidence
 
 Command or test: `POST /v1/scans` for `slow-alpha==1.0` and `slow-beta==1.0` against the deterministic fixtures.
 
-Observed timing/start-order evidence: Complete response in 2.06 seconds; counters were `pypi=2`, `osv=2`, `deps=2`, `deps_graph=2`.
+Observed timing/start-order evidence: Complete response in 2.08 seconds; counters were `pypi=2`, `osv=2`, `deps=2`, `deps_graph=2`.
 
 Why this proves overlap rather than only fast execution: Every upstream fixture delays `slow-` packages by two seconds. Six sequential source calls would take about twelve seconds; the two-package request completed in about two seconds with all six calls recorded.
 
@@ -66,7 +66,7 @@ Boundary being enforced: The workspace path resolver rejects parent components b
 
 ## Human acceptance decision
 
-- Decision: Pending human review
-- Evidence supporting the decision: All 15 tests, Ruff lint/format, and the required deterministic runtime checks passed.
-- Unresolved production risk: The group video or approved solo alternative remains outstanding.
-- Why passing tests alone are or are not sufficient here: Tests, all quality checks, and deterministic runtime evidence are complete; the owner still needs to make the acceptance decision and resolve the video requirement.
+- Decision: accept with stated limitation
+- Evidence supporting the decision: All 15 tests passed, Ruff lint and format passed, and mypy reported no issues in 26 source files. Deterministic API checks showed concurrent source calls, cache reuse without extra upstream calls, an attributed OSV failure with useful data retained, and rejection of a parent-path escape.
+- Unresolved production risk: The checks used deterministic fixtures, so differences in live upstream responses or behavior may still surface. I completed the implementation individually. The tests and deterministic runtime checks verify the required behavior, but they do not demonstrate multi-member collaboration.
+- Why passing tests alone are or are not sufficient here: Tests alone don’t prove the running API behaves as intended. The fixture checks add runtime evidence for concurrency, caching, partial failure, and the workspace boundary, which supports accepting the implementation with the stated limitations.

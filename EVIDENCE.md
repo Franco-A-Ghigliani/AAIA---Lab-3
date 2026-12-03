@@ -6,12 +6,12 @@
 | --- | ---: | --- |
 | `.venv\Scripts\ruff.exe check .` | 0 | All checks passed |
 | `.venv\Scripts\ruff.exe format --check .` | 0 | 33 files already formatted |
-| `.venv\Scripts\python.exe -m mypy src tests checks` | blocked | Windows Application Control blocked the mypy native extension (`librt.base64`) |
+| `.venv\Scripts\python.exe -m mypy src tests checks` | 0 | Success: no issues found in 26 source files |
 | `.venv\Scripts\python.exe -m pytest` | 0 | 15 passed |
 
 Focused suites: sources 2 passed; cache 1 passed; orchestration 5 passed; transport 3 passed. `checks/readiness.py` passed and confirmed the sample manifest has two exact dependencies.
 
-Setup note: Aider and `uv` are not installed on PATH. The repaired project environment uses Python 3.15.2; declared project and dev dependencies were installed into `.venv` with pip. The lab specifies Python 3.12, so rerun the gates there before submission. The mypy launcher and module are blocked by Windows Application Control.
+Setup note: Aider and `uv` are not installed on PATH, so the declared project and dev dependencies were installed into `.venv` with pip and checks were run directly. Python 3.15.2 was accepted by the user. Windows Smart App Control was turned off to allow mypy's launcher and native extension to run.
 
 ## Concurrency evidence
 
@@ -62,11 +62,11 @@ Boundary being enforced: The workspace path resolver rejects parent components b
 | AC-07 | Initial implementation snapshot (`201f4b2`) | Complete failure API contract test passed |
 | AC-08 | Supplied API and tool implementation | No dedicated runtime deadline check collected |
 | AC-09 | Supplied manifest/tool implementation | Contract path-rejection test passed; tool evidence above |
-| AC-10 | — | Ruff and pytest passed; mypy is blocked and Python 3.12 verification remains outstanding |
+| AC-10 | — | Ruff lint/format, strict mypy, and all 15 tests passed |
 
 ## Human acceptance decision
 
 - Decision: Pending human review
 - Evidence supporting the decision: All 15 tests, Ruff lint/format, and the required deterministic runtime checks passed.
-- Unresolved production risk: Strict mypy and the quality gate on the required Python 3.12 runtime remain outstanding; the group video or approved solo alternative is also outstanding.
-- Why passing tests alone are or are not sufficient here: Tests are supported by deterministic runtime evidence, but the incomplete mypy gate and remaining submission requirements still need human review.
+- Unresolved production risk: The group video or approved solo alternative remains outstanding.
+- Why passing tests alone are or are not sufficient here: Tests, all quality checks, and deterministic runtime evidence are complete; the owner still needs to make the acceptance decision and resolve the video requirement.

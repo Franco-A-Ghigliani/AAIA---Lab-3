@@ -23,9 +23,9 @@ verification. “The AI suggested it” is not a rationale.
 
 ## Decision 3
 
-- Context: Aider and `uv` are unavailable; the original virtual-environment interpreter target was initially missing.
-- Options considered: Install or switch harnesses, or record the setup failure and use the repaired environment for direct checks without claiming Aider/uv compliance.
-- Decision: Do not install or switch harnesses. After Python 3.15.2 became available, install the declared project/dev dependencies into `.venv` with pip and run the checks directly.
-- Consequences and risk: Aider workflow, locked `uv sync`, Python 3.12 verification, and mypy remain incomplete; Windows Application Control blocks the mypy native component.
+- Context: Aider and `uv` are unavailable; the original virtual-environment interpreter target was initially missing, and Windows Smart App Control blocked mypy binaries.
+- Options considered: Install or switch harnesses, leave mypy unverified, or use the repaired Python environment and run checks directly after the owner disabled Smart App Control.
+- Decision: Do not install or switch harnesses. Use Python 3.15.2 (accepted by the owner), install the declared project/dev dependencies into `.venv` with pip, and run checks directly.
+- Consequences and risk: Aider workflow and locked `uv sync` remain unverified; the owner disabled Smart App Control system-wide to run mypy.
 - Specification or acceptance criteria affected: HANDOUT setup and AC-10 verification.
-- Evidence that will verify it: Aider and `uv` are still not found on PATH; readiness and pytest pass under Python 3.15.2; mypy is blocked by Application Control.
+- Evidence that will verify it: Aider and `uv` are still not found on PATH; readiness, Ruff, mypy, and pytest pass under Python 3.15.2.
